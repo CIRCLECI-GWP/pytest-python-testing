@@ -1,0 +1,6 @@
+---
+name: ci tests
+discover: find . -maxdepth 1 -type f -name 'test_*.py'
+run: pytest -o junit_family=legacy --junit-xml="<< outputs.junit >>" << test.atoms >>
+options:
+  store-test-results: true
